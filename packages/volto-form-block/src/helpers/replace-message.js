@@ -1,4 +1,4 @@
-import { getFieldName } from 'volto-form-block/components/utils';
+import { getFieldName } from '../components/utils';
 
 const placeholder = (label, id) => '${' + getFieldName(label, id) + '}';
 
