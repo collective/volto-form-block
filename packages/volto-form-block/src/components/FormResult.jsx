@@ -1,7 +1,7 @@
 import React from 'react';
 import { useIntl, defineMessages } from 'react-intl';
 import { Message, Button } from 'semantic-ui-react';
-import { getFieldName } from 'volto-form-block/components/utils';
+import { replaceMessage } from 'volto-form-block/helpers/replace-message';
 
 const messages = defineMessages({
   success: {
@@ -12,20 +12,15 @@ const messages = defineMessages({
     id: 'form_reset',
     defaultMessage: 'Clear',
   },
+  formValueYes: {
+    id: 'form_formValueYes',
+    defaultMessage: 'Yes',
+  },
+  formValueNo: {
+    id: 'form_formValueNo',
+    defaultMessage: 'No',
+  },
 });
-
-/* Function that replaces variables from the user customized message  */
-const replaceMessage = (text, sent_data) => {
-  let i = 0;
-  while (i < sent_data.length) {
-    let idField = getFieldName(sent_data[i].label, sent_data[i].field_id);
-    text = text.replaceAll('${' + idField + '}', sent_data[i].value ?? '');
-    i++;
-  }
-  text = text.replaceAll(/\$\{[^}]*\}/gm, ''); //replace empty fields with nothing
-  text = text.replaceAll('\n', '<br/>');
-  return text;
-};
 
 const FormResult = ({ formState, data, resetFormState }) => {
   const intl = useIntl();
@@ -35,7 +30,15 @@ const FormResult = ({ formState, data, resetFormState }) => {
       {data.send_message ? (
         <p
           dangerouslySetInnerHTML={{
-            __html: replaceMessage(data.send_message, formState.result.data),
+            __html: replaceMessage(
+              data.send_message,
+              formState.result.data,
+              data.subblocks,
+              {
+                yes: intl.formatMessage(messages.formValueYes),
+                no: intl.formatMessage(messages.formValueNo),
+              },
+            ),
           }}
         />
       ) : (
