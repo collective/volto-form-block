@@ -30,15 +30,10 @@ const FormResult = ({ formState, data, resetFormState }) => {
       {data.send_message ? (
         <p
           dangerouslySetInnerHTML={{
-            __html: replaceMessage(
-              data.send_message,
-              formState.result.data,
-              data.subblocks,
-              {
-                yes: intl.formatMessage(messages.formValueYes),
-                no: intl.formatMessage(messages.formValueNo),
-              },
-            ),
+            __html: replaceMessage(data.send_message, formState.result.data, {
+              yes: intl.formatMessage(messages.formValueYes),
+              no: intl.formatMessage(messages.formValueNo),
+            }),
           }}
         />
       ) : (

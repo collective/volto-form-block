@@ -264,6 +264,15 @@ const View = ({ data, id, path }) => {
               delete formattedFormData[name];
               return;
             }
+            if (subblock.field_type === 'checkbox') {
+              // An untouched checkbox has no value yet: send it as false.
+              formattedFormData[name] = {
+                label: subblock.label,
+                value: false,
+                ...formattedFormData[name],
+                field_id: subblock.field_id,
+              };
+            }
             if (formattedFormData[name]?.value) {
               formattedFormData[name].field_id = subblock.field_id;
               const isAttachment =
